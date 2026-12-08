@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffdf2">
+<title>Pehla Kadam: Fresher Jobs</title>
+<meta name="description" content="Fresher jobs and internships, filtered by city. Fictional data for a hiring task.">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@500,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fffdf2;
+    --ink: #0a0a0a;
+    --ink-2: #414651;
+    --muted: #717680;
+    --line: #e9eaeb;
+    --line-2: #d5d7da;
+    --card: #fff;
+    --brand: #ffda45;
+    --brand-grad: linear-gradient(90deg, #fadf48 0%, #faaa48 100%);
+    --blue: #4b63dc;
+    --radius: 10px;
+    --display: "Clash Display", "Satoshi", system-ui, sans-serif;
+    --body: "Satoshi", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 500 15px/1.45 var(--body); }
+  a { color: inherit; }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+  /* Floating nav pill */
+  .nav { position: sticky; top: 0; z-index: 20; padding: 10px 0 0; background: linear-gradient(var(--bg) 70%, transparent); }
+  .nav-inner { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line);
+    border-radius: 14px; padding: 8px 8px 8px 10px; box-shadow: 0 4px 16px rgba(10,10,10,.04); }
+  .logo { width: 34px; height: 34px; border-radius: 50%; background: var(--brand); display: grid; place-items: center;
+    font: 700 13px/1 var(--display); letter-spacing: -.3px; flex: none; }
+  .brand-name { font: 600 17px/1 var(--display); letter-spacing: -.2px; }
+  .nav-spacer { flex: 1; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--radius); padding: 9px 14px;
+    font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer; border: 1px solid var(--line-2); background: #fff; }
+  .btn-dark { background: #000; color: #fff; border: 2px solid rgba(255,255,255,.12); }
+  .btn-dark:hover { background: #1b1b1b; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 28px 0 18px; }
+  .hero h1 { font: 700 clamp(32px, 9vw, 52px)/1.02 var(--display); letter-spacing: -1px; margin: 0 0 12px; }
+  .hl { position: relative; white-space: nowrap; }
+  .hl::after { content: ""; position: absolute; left: -2px; right: -2px; bottom: .06em; height: .32em; z-index: -1;
+    background: var(--brand-grad); border-radius: 4px; }
+  .hero p { margin: 0 auto; max-width: 30ch; color: var(--ink-2); font-weight: 600; }
+  .stats { display: flex; justify-content: center; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; min-width: 88px; }
+  .stat b { display: block; font: 700 22px/1.1 var(--display); color: var(--blue); }
+  .stat span { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
+
+  /* Filters */
+  .filters { position: sticky; top: 64px; z-index: 10; background: var(--bg); padding: 10px 0 8px; }
+  .search { position: relative; }
+  .search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+  .search input { width: 100%; height: 48px; border-radius: 12px; border: 1px solid var(--line-2); background: #fff;
+    padding: 0 44px 0 42px; font-size: 16px; font-weight: 600; }
+  .search input::placeholder { color: #a4a7ae; }
+  .search input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(255,218,69,.55); }
+  .clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0;
+    background: transparent; border-radius: 8px; cursor: pointer; color: var(--muted); font-size: 20px; line-height: 1; }
+  .clear[hidden] { display: none; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px 4px; margin: 0 -16px; padding-left: 16px; padding-right: 16px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .chips::-webkit-scrollbar { display: none; }
+  @media (min-width: 640px) { .chips { flex-wrap: wrap; margin: 0; padding: 10px 0 4px; overflow: visible; } }
+  .chip { flex: none; border: 1px solid var(--line-2); background: #fff; border-radius: 999px; padding: 7px 14px;
+    font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap; }
+  .chip small { color: var(--muted); font-weight: 700; margin-left: 4px; }
+  .chip[aria-pressed="true"] { background: #000; color: #fff; border-color: #000; }
+  .chip[aria-pressed="true"] small { color: var(--brand); }
+
+  /* Results */
+  .meta { display: flex; align-items: baseline; justify-content: space-between; margin: 10px 0 10px; color: var(--ink-2); font-weight: 700; font-size: 14px; }
+  .meta .sort { color: var(--muted); font-weight: 600; font-size: 13px; }
+  .list { display: grid; gap: 12px; margin: 0; padding: 0 0 24px; list-style: none; }
+  @media (min-width: 640px) { .list { grid-template-columns: 1fr 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+    transition: transform .15s ease, box-shadow .15s ease; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(10,10,10,.07); }
+  .card-top { display: flex; gap: 12px; align-items: flex-start; }
+  .avatar { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none;
+    font: 700 18px/1 var(--display); color: #000; }
+  .title { font: 700 16px/1.25 var(--body); margin: 1px 0 2px; overflow-wrap: anywhere; }
+  .company { color: var(--ink-2); font-weight: 600; font-size: 14px; }
+  .new { margin-left: auto; flex: none; background: var(--brand-grad); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: #f5f5f5; color: var(--ink-2); }
+  .tag.exp { background: #eef1fd; color: var(--blue); }
+  .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px dashed var(--line); padding-top: 10px; }
+  .posted { color: var(--muted); font-size: 13px; font-weight: 600; }
+  .empty, .status { text-align: center; padding: 40px 16px; color: var(--ink-2); }
+  .empty .big { font-size: 40px; }
+  .empty h2 { font: 600 22px/1.2 var(--display); color: var(--ink); margin: 8px 0 4px; }
+  .skeleton { height: 136px; border-radius: 16px; background: linear-gradient(90deg, #f3f2ea 25%, #fbfaf3 50%, #f3f2ea 75%);
+    background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } .card { transition: none; } }
+
+  footer { border-top: 1px solid var(--line); padding: 18px 0 28px; color: var(--muted); font-size: 12.5px; text-align: center; }
+  footer code { background: #f5f5f5; padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <div class="nav-inner">
+        <div class="logo" aria-hidden="true">PK</div>
+        <span class="brand-name">Pehla Kadam</span>
+        <span class="nav-spacer"></span>
+        <a class="btn btn-dark" href="#feed">Browse jobs &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Your <span class="hl">pehla kadam</span> into a career</h1>
+      <p>Fresher jobs and internships that accept 0 to 1 year of experience. Cleaned up and deduplicated.</p>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="stat-jobs">–</b><span>Fresher jobs</span></div>
+        <div class="stat"><b id="stat-cities">–</b><span>Cities</span></div>
+        <div class="stat"><b id="stat-companies">–</b><span>Companies</span></div>
+      </div>
+    </section>
+
+    <section id="feed" aria-label="Fresher job feed">
+      <div class="filters">
+        <form class="search" role="search" onsubmit="return false">
+          <label for="q" class="sr-only">Search roles</label>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search roles, e.g. analyst" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="clear" id="clear" aria-label="Clear search" hidden>&times;</button>
+        </form>
+        <div class="chips" id="chips" role="group" aria-label="Filter by city"></div>
+      </div>
+
+      <div class="meta"><span id="count" aria-live="polite"></span><span class="sort">Newest first</span></div>
+      <ul class="list" id="list" aria-busy="true">
+        <li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Pehla Kadam is a fictional company and every job here is made up (hiring-task demo).<br>
+      Data source: <code id="source">…</code>
+    </div>
+  </footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const els = { q: $("q"), clear: $("clear"), chips: $("chips"), list: $("list"), count: $("count"), source: $("source") };
+  const AVATAR_COLORS = ["#ffda45", "#c9d3ff", "#ffd0b5", "#c8f0d8", "#f5d0fe", "#fde68a", "#bae6fd", "#fecdd3"];
+  const params = new URLSearchParams(location.search);
+  const state = { city: params.get("city") || "", q: params.get("q") || "", mode: "api", all: [], newest: "" };
+  let ctrl = null, timer = null;
+
+  // ---------- data ----------
+  async function getJSON(url, signal) {
+    const res = await fetch(url, { signal, headers: { Accept: "application/json" } });
+    if (!res.ok || !(res.headers.get("content-type") || "").includes("json")) throw new Error(res.status);
+    return res.json();
+  }
+
+  // Static fallback mirrors jobfeed.feed.search(): exact (already-normalized) city, title substring, newest first.
+  const CITY_ALIASES = { bangalore: "Bengaluru", gurgaon: "Gurugram", delhi: "New Delhi", "navi mumbai": "Mumbai" }; // same as feed.py
+  const normCity = (c) => { const k = c.trim().replace(/\s+/g, " ").toLowerCase(); return (CITY_ALIASES[k] || k).toLowerCase(); };
+  function filterLocal(city, q) {
+    city = city ? normCity(city) : "";
+    const needle = q.trim().toLowerCase();
+    return state.all.filter(j => (!city || j.city.toLowerCase() === city) &&
+                                 (!needle || j.title.toLowerCase().includes(needle)));
+  }
+
+  async function query() {
+    if (ctrl) ctrl.abort();
+    ctrl = new AbortController();
+    if (state.mode === "static") return filterLocal(state.city, state.q);
+    const qs = new URLSearchParams();
+    if (state.city) qs.set("city", state.city);
+    if (state.q.trim()) qs.set("q", state.q.trim());
+    return getJSON("/jobs" + (qs.toString() ? "?" + qs : ""), ctrl.signal);
+  }
+
+  // ---------- render ----------
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  function ago(dateStr) {
+    const days = Math.round((Date.now() - new Date(dateStr + "T00:00:00").getTime()) / 864e5);
+    if (days <= 0) return "Posted today";
+    if (days === 1) return "Posted yesterday";
+    if (days < 30) return `Posted ${days} days ago`;
+    return "Posted " + new Date(dateStr).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+  }
+
+  function renderStats() {
+    $("stat-jobs").textContent = state.all.length;
+    $("stat-cities").textContent = new Set(state.all.map(j => j.city)).size;
+    $("stat-companies").textContent = new Set(state.all.map(j => j.company)).size;
+  }
+
+  function renderChips() {
+    const counts = {};
+    state.all.forEach(j => counts[j.city] = (counts[j.city] || 0) + 1);
+    const cities = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
+    const chip = (value, label, n) =>
+      `<button type="button" class="chip" data-city="${esc(value)}" aria-pressed="${state.city.toLowerCase() === value.toLowerCase()}">${esc(label)}<small>${n}</small></button>`;
+    els.chips.innerHTML = chip("", "All cities", state.all.length) + cities.map(c => chip(c, c, counts[c])).join("");
+  }
+
+  function syncChips() {
+    els.chips.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.city.toLowerCase() === state.city.toLowerCase())));
+  }
+
+  function card(j) {
+    const color = AVATAR_COLORS[hash(j.company) % AVATAR_COLORS.length];
+    return `<li class="card">
+      <div class="card-top">
+        <div class="avatar" style="background:${color}" aria-hidden="true">${esc(j.company.trim()[0] || "?")}</div>
+        <div><h3 class="title">${esc(j.title)}</h3><div class="company">${esc(j.company)}</div></div>
+        ${j.posted_on === state.newest ? '<span class="new">New</span>' : ""}
+      </div>
+      <div class="tags">
+        <span class="tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>${esc(j.city)}</span>
+        <span class="tag exp">${esc(j.experience)}</span>
+      </div>
+      <div class="card-bottom">
+        <span class="posted"><time datetime="${esc(j.posted_on)}">${ago(j.posted_on)}</time></span>
+        <a class="btn btn-dark" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" aria-label="Apply: ${esc(j.title)} at ${esc(j.company)}">Apply &rarr;</a>
+      </div>
+    </li>`;
+  }
+
+  function renderList(jobs) {
+    els.list.setAttribute("aria-busy", "false");
+    const where = state.city ? ` in ${state.city}` : "";
+    const what = state.q.trim() ? ` for “${state.q.trim()}”` : "";
+    els.count.textContent = `${jobs.length} ${jobs.length === 1 ? "job" : "jobs"}${what}${where}`;
+    if (!jobs.length) {
+      els.list.innerHTML = `<li class="empty" style="grid-column:1/-1"><div class="big" aria-hidden="true">🔍</div>
+        <h2>No jobs match yet</h2><p>Try another role or city.</p>
+        <button type="button" class="btn" id="reset">Clear filters</button></li>`;
+      $("reset").onclick = () => { state.city = ""; state.q = ""; els.q.value = ""; update(); };
+      return;
+    }
+    els.list.innerHTML = jobs.map(card).join("");
+  }
+
+  async function update() {
+    els.clear.hidden = !state.q;
+    syncChips();
+    const qs = new URLSearchParams();
+    if (state.city) qs.set("city", state.city);
+    if (state.q.trim()) qs.set("q", state.q.trim());
+    history.replaceState(null, "", qs.toString() ? "?" + qs : location.pathname);
+    try {
+      renderList(await query());
+    } catch (e) {
+      if (e.name === "AbortError") return;
+      els.list.innerHTML = `<li class="status" style="grid-column:1/-1">Couldn't load jobs. Check your connection and try again.</li>`;
+    }
+  }
+
+  // ---------- events ----------
+  els.q.value = state.q;
+  els.q.addEventListener("input", () => { state.q = els.q.value; clearTimeout(timer); timer = setTimeout(update, 200); });
+  els.clear.addEventListener("click", () => { els.q.value = state.q = ""; els.q.focus(); update(); });
+  els.chips.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    state.city = b.dataset.city; update();
+    b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  });
+
+  // ---------- boot: live API first, static snapshot if there is no backend ----------
+  (async () => {
+    try {
+      state.all = await getJSON("/jobs");
+      els.source.textContent = "live API: GET /jobs";
+    } catch {
+      try {
+        state.mode = "static";
+        state.all = await getJSON("feed.json");
+        els.source.textContent = "static snapshot: feed.json";
+      } catch {
+        els.list.innerHTML = `<li class="status" style="grid-column:1/-1">Couldn't load jobs.</li>`;
+        return;
+      }
+    }
+    if (state.city) {   // ?city=bangalore -> "Bengaluru" so the right chip lights up
+      const hit = state.all.find(j => j.city.toLowerCase() === normCity(state.city));
+      if (hit) state.city = hit.city;
+    }
+    state.newest = state.all.reduce((m, j) => j.posted_on > m ? j.posted_on : m, "");
+    renderStats();
+    renderChips();
+    update();
+    const active = els.chips.querySelector('[aria-pressed="true"]');
+    if (active) active.scrollIntoView({ inline: "center", block: "nearest" });
+  })();
+})();
+</script>
+</body>
+</html>
