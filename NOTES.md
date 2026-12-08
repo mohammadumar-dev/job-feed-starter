@@ -6,5 +6,5 @@
 5. **Frontend:** `public/index.html` is one mobile-first page (vanilla JS, styled after eventbeep.com) with city chips, debounced search, and shareable `?city=&q=` URLs. It calls `/jobs`; on a static host it falls back to `feed.json` (exported by Python).
 6. **Threw away:** FastAPI (an extra dependency for one endpoint; stdlib is enough), title-casing ALL-CAPS titles, and dropping "Senior ..." titles tagged "Fresher". Both are guesses about the data, so I left them out.
 7. **Judgment call:** per the docstring, same company+title+city counts as a duplicate even when the URL/date differ (72 such groups). Adding the cleaned URL to the key would keep 206 posts instead of 176. I didn't change the documented contract.
-8. **Limits:** not deployed yet (`vercel.json` is ready but untested on Vercel). `/jobs` returns a plain array with no pagination. Chip counts ignore the search text. The hidden tests may assume different dedupe rules.
+8. **Live:** https://job-feed-starter-rho.vercel.app (page) and https://job-feed-starter-rho.vercel.app/jobs?city=Pune&q=analyst (API), on Vercel. **Limits:** no pagination, chip counts ignore the search text, and the hidden tests may assume a different dedupe rule.
 9. **Tools:** Claude Code (AI) helped me profile the data, write the fixes, the API and the page, and verify them in Chrome at 375px.
