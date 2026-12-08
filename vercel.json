@@ -1,0 +1,5 @@
+{
+  "outputDirectory": "public",
+  "functions": { "api/jobs.py": { "includeFiles": "{data,jobfeed}/**" } },
+  "rewrites": [{ "source": "/jobs", "destination": "/api/jobs" }]
+}
